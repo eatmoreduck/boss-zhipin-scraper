@@ -127,8 +127,10 @@ The skill is listed on [skills.sh](https://skills.sh). Any agent that supports t
 The skill is published on [ClawHub](https://clawhub.ai), the skill registry of the OpenClaw ecosystem. OpenClaw users can install it with one command:
 
 ```bash
-npx clawhub@latest install @eatmoreduck/boss-zhipin-scraper
+npx clawhub@latest install @eatmoreduck/boss-zhipin-scraper-2-3-1
 ```
+
+The listing is named after the packaged folder (`dist/boss-zhipin-scraper-<version>`), which is why it carries a version suffix. It can lag behind this repository; for the latest version use one of the options above.
 
 ### Option 6: Install as a Python package (pip / uv)
 
