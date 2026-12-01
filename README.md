@@ -129,8 +129,10 @@ npx skills add eatmoreduck/boss-zhipin-scraper
 本技能已上架 [ClawHub](https://clawhub.ai)（OpenClaw 生态的技能注册表），OpenClaw 用户可一条命令安装：
 
 ```bash
-npx clawhub@latest install @eatmoreduck/boss-zhipin-scraper
+npx clawhub@latest install @eatmoreduck/boss-zhipin-scraper-2-3-1
 ```
+
+ClawHub 上的条目名来自打包目录名（`dist/boss-zhipin-scraper-<版本>`），所以带版本后缀；它可能落后于本仓库，要装最新版请用上面几种方式。
 
 ### 方式 6：作为 Python 包安装（pip / uv）
 
