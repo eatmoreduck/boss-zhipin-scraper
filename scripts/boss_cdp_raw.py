@@ -20,7 +20,7 @@ BOSS直聘职位抓取 + 分析 — 纯 CDP raw protocol
   uv run python3 scripts/boss_cdp_raw.py --version
 """
 
-__version__ = "2.4.0"
+__version__ = "2.4.1"
 
 import json
 import time
@@ -346,6 +346,11 @@ INDUSTRY_MAP = {
     "互联网": "1001", "电子商务": "1002", "金融": "1003", "游戏": "1004",
     "企业服务": "1005", "教育培训": "1006", "社交网络": "1007",
     "医疗健康": "1008", "生活服务": "1009", "广告营销": "1010",
+}
+
+# 求职类型（jobType）：全职/实习/兼职。全职等价于不传 jobType，故仅收实习/兼职的别名。
+JOB_TYPE_MAP = {
+    "全职": "1901", "实习": "1902", "兼职": "1903",
 }
 
 
@@ -1697,7 +1702,11 @@ def build_search_url(keyword, city_code, page, filters):
     for key, code in filters.items():
         if code:
             params[key] = code
-    return f"https://www.zhipin.com/web/geek/job?{urlencode(params)}"
+    # 全职(1901)等价于不传 jobType；实习(1902)/兼职(1903)走新版复数搜索页
+    if params.get("jobType") == "1901":
+        params.pop("jobType")
+    path = "/web/geek/jobs" if "jobType" in params else "/web/geek/job"
+    return f"https://www.zhipin.com{path}?{urlencode(params)}"
 
 
 def build_detail_url(job):
@@ -2987,6 +2996,7 @@ def main():
     p.add_argument("--experience", default=None, help="经验要求代码")
     p.add_argument("--degree", default=None, help="学历要求代码")
     p.add_argument("--industry", default=None, help="行业代码")
+    p.add_argument("--job-type", default=None, help="求职类型 (1901=全职 1902=实习 1903=兼职，也支持直接传中文：全职/实习/兼职)")
 
     # 功能开关
     p.add_argument("--detail", action="store_true", default=True, help="抓取详情页 JD（默认开启）")
@@ -3086,6 +3096,8 @@ def main():
         val = getattr(args, key)
         if val:
             filters[key] = val
+    if args.job_type:
+        filters["jobType"] = JOB_TYPE_MAP.get(args.job_type, args.job_type)
 
     # 加载或抓取列表
     if args.input:

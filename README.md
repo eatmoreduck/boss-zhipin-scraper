@@ -5,7 +5,7 @@
 ![Python](https://img.shields.io/badge/python-3.10+-blue.svg)
 ![License](https://img.shields.io/badge/license-MIT-green.svg)
 ![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Linux%20%7C%20Windows-lightgrey.svg)
-![Version](https://img.shields.io/badge/version-2.3.0-orange.svg)
+![Version](https://img.shields.io/badge/version-2.4.1-orange.svg)
 
 一个轻量的 **BOSS直聘爬虫（spider / crawler / scraper）**：通过 Chrome DevTools Protocol 连接本地已登录的 Chrome 或 Microsoft Edge，复用真实登录态调用 zhipin.com 搜索 API，绕过前端字体反爬，输出含**明文薪资**的职位数据（JSON / CSV），并生成薪资分布、技能词频和求职材料优化提示词。同时作为 Hermes Agent Skill 提供。
 
@@ -140,11 +140,11 @@ ClawHub 上的条目名来自打包目录名（`dist/boss-zhipin-scraper-<版本
 
 ```bash
 # 指定版本（git tag）
-pip install "git+https://github.com/eatmoreduck/boss-zhipin-scraper.git@v2.4.0"
+pip install "git+https://github.com/eatmoreduck/boss-zhipin-scraper.git@v2.4.1"
 # 永远装最新 Release（固定 URL，版本以 wheel 元数据为准）
 pip install https://github.com/eatmoreduck/boss-zhipin-scraper/releases/latest/download/boss_zhipin_scraper-latest-py3-none-any.whl
 # uv（推荐，全局命令）
-uv tool install "git+https://github.com/eatmoreduck/boss-zhipin-scraper.git@v2.4.0"
+uv tool install "git+https://github.com/eatmoreduck/boss-zhipin-scraper.git@v2.4.1"
 ```
 
 完整用法见下文[「作为命令行工具使用」](#作为命令行工具使用)。
@@ -167,12 +167,12 @@ ls ~/.hermes/skills/data-science/boss-zhipin-scraper/data/city_codes.json
 
 ```bash
 # 方式 A：从 Git 安装指定版本（无需手动下载文件；依赖会自动从 PyPI 解析）
-pip install "git+https://github.com/eatmoreduck/boss-zhipin-scraper.git@v2.4.0"
+pip install "git+https://github.com/eatmoreduck/boss-zhipin-scraper.git@v2.4.1"
 # uv 用户（推荐，装完即有 boss-scraper / boss-summary 全局命令）：
-uv tool install "git+https://github.com/eatmoreduck/boss-zhipin-scraper.git@v2.4.0"
+uv tool install "git+https://github.com/eatmoreduck/boss-zhipin-scraper.git@v2.4.1"
 
 # 方式 B：从 Release 页下载 whl 直装
-pip install https://github.com/eatmoreduck/boss-zhipin-scraper/releases/download/v2.4.0/boss_zhipin_scraper-2.4.0-py3-none-any.whl
+pip install https://github.com/eatmoreduck/boss-zhipin-scraper/releases/download/v2.4.1/boss_zhipin_scraper-2.4.1-py3-none-any.whl
 # 或固定 URL 永远装最新 Release：
 pip install https://github.com/eatmoreduck/boss-zhipin-scraper/releases/latest/download/boss_zhipin_scraper-latest-py3-none-any.whl
 
