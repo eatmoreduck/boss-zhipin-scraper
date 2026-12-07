@@ -429,6 +429,32 @@ class ChromeSetupTests(unittest.TestCase):
             },
         )
 
+    def test_job_type_map_snapshot(self):
+        module = load_module()
+        self.assertEqual(
+            module.JOB_TYPE_MAP,
+            {"全职": "1901", "实习": "1902", "兼职": "1903"},
+        )
+
+    def test_build_search_url_job_type_routing(self):
+        module = load_module()
+        # 兼职(1903)走新版复数路径，保留 jobType
+        url = module.build_search_url("agent", "101280600", 1, {"jobType": "1903"})
+        self.assertIn("/web/geek/jobs?", url)
+        self.assertIn("jobType=1903", url)
+        # 实习(1902)走新版复数路径，保留 jobType
+        url = module.build_search_url("agent", "101280600", 1, {"jobType": "1902"})
+        self.assertIn("/web/geek/jobs?", url)
+        self.assertIn("jobType=1902", url)
+        # 全职(1901)等价于不传，剥掉 jobType 走旧版单数路径
+        url = module.build_search_url("agent", "101280600", 1, {"jobType": "1901"})
+        self.assertIn("/web/geek/job?", url)
+        self.assertNotIn("jobType", url)
+        # 不传 jobType 走旧版单数路径
+        url = module.build_search_url("agent", "101280600", 1, {})
+        self.assertIn("/web/geek/job?", url)
+        self.assertNotIn("jobType", url)
+
     def test_login_probe_requires_plaintext_salary(self):
         module = load_module()
 

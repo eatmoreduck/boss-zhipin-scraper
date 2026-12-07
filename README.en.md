@@ -5,7 +5,7 @@
 ![Python](https://img.shields.io/badge/python-3.10+-blue.svg)
 ![License](https://img.shields.io/badge/license-MIT-green.svg)
 ![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Linux%20%7C%20Windows-lightgrey.svg)
-![Version](https://img.shields.io/badge/version-2.3.0-orange.svg)
+![Version](https://img.shields.io/badge/version-2.4.1-orange.svg)
 
 A lightweight **BOSS Zhipin scraper / crawler** (a.k.a. spider) for job listings on [zhipin.com](https://www.zhipin.com). Instead of driving a heavy Selenium/Playwright browser, it connects to your **already-logged-in Chrome or Microsoft Edge** via the Chrome DevTools Protocol (CDP), reuses the real session, and calls the in-page search API directly — bypassing the front-end font-based anti-scraping so you get the **plaintext salary** in every record. Output goes to JSON / CSV, plus an aggregated salary/skill analysis and a copy-paste prompt for polishing your job-application materials. Also ships as a Hermes Agent Skill.
 
@@ -138,11 +138,11 @@ Skip the skill form and use it as a plain CLI: install straight from a Git tag o
 
 ```bash
 # A pinned version (git tag)
-pip install "git+https://github.com/eatmoreduck/boss-zhipin-scraper.git@v2.4.0"
+pip install "git+https://github.com/eatmoreduck/boss-zhipin-scraper.git@v2.4.1"
 # Always the latest release (fixed URL; version comes from the wheel metadata)
 pip install https://github.com/eatmoreduck/boss-zhipin-scraper/releases/latest/download/boss_zhipin_scraper-latest-py3-none-any.whl
 # uv (recommended, global commands)
-uv tool install "git+https://github.com/eatmoreduck/boss-zhipin-scraper.git@v2.4.0"
+uv tool install "git+https://github.com/eatmoreduck/boss-zhipin-scraper.git@v2.4.1"
 ```
 
 See [Use as a CLI tool](#use-as-a-cli-tool) below for full usage.
@@ -165,12 +165,12 @@ You don't have to install it as a Skill — use it as a plain CLI. Since v2.4.0 
 
 ```bash
 # Option A: install a tagged version straight from Git (no manual download; deps resolve from PyPI)
-pip install "git+https://github.com/eatmoreduck/boss-zhipin-scraper.git@v2.4.0"
+pip install "git+https://github.com/eatmoreduck/boss-zhipin-scraper.git@v2.4.1"
 # uv users (recommended — gives you the boss-scraper / boss-summary commands globally):
-uv tool install "git+https://github.com/eatmoreduck/boss-zhipin-scraper.git@v2.4.0"
+uv tool install "git+https://github.com/eatmoreduck/boss-zhipin-scraper.git@v2.4.1"
 
 # Option B: install the wheel from the Release page
-pip install https://github.com/eatmoreduck/boss-zhipin-scraper/releases/download/v2.4.0/boss_zhipin_scraper-2.4.0-py3-none-any.whl
+pip install https://github.com/eatmoreduck/boss-zhipin-scraper/releases/download/v2.4.1/boss_zhipin_scraper-2.4.1-py3-none-any.whl
 # Or a fixed URL that always installs the latest release:
 pip install https://github.com/eatmoreduck/boss-zhipin-scraper/releases/latest/download/boss_zhipin_scraper-latest-py3-none-any.whl
 

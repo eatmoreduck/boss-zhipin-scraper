@@ -4,6 +4,7 @@
 
 ### 新增
 - 一键发版工作流（#107 后续）：`make-release.yml`（Actions → Run workflow 填版本号）自动完成版本四处对齐 + `uv lock` + CHANGELOG 定版 + 全量单测，并推好 `release/vX.Y.Z` 分支给出开 PR 链接；`release.yml` 改为双路触发——release PR 合并进 master 时按提交首行识别 `chore(release): x.y.z` 自动补打 tag 并构建发布（手动 `git push tag v*` 的老路继续可用），发版手动动作只剩「开 PR 并合并」。事件链刻意不依赖 GITHUB_TOKEN 触发下游（GitHub 防递归会吞掉 bot 开的 PR/推的 tag，且本仓库分支保护对管理员也强制必需 check）。`release.yml` 现额外附稳定文件名的 `boss_zhipin_scraper-latest-py3-none-any.whl`，支持 `releases/latest/download/` 固定 URL 永远装最新版（pip 以 wheel 元数据识别版本，实测通过）。README 双语「安装」章节新增方式 6（pip / uv 直接安装），CLI 章节补 latest 固定 URL。`package-skill.sh` 的 `sed -i` 改为 BSD/GNU 双平台兼容（make-release 在 ubuntu 上复用该脚本）
+- 新增 `--job-type` 参数：支持抓取全职/实习/兼职三类职位（编码 `1901/1902/1903`，也接受中文「全职/实习/兼职」别名）。实习(1902)/兼职(1903) 走新版复数搜索页 `/web/geek/jobs`，全职(1901) 等价于不传、沿用旧版单数路径。新增 `JOB_TYPE_MAP` 常量与 `build_search_url` 路径分流，配套 `test_job_type_map_snapshot` / `test_build_search_url_job_type_routing` 单元测试
 
 ## 2.4.0 (2026-11-03)
 
